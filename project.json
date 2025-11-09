@@ -1,6 +1,6 @@
 {
-  "name": "Abyss",
-  "displayName": "Abyss",
+  "name": "sha-zero",
+  "displayName": "sha-zero",
   "repo": "sha-zero",
   "description": "SHA-256 written from FIPS 180-4 in C++17 with no crypto dependencies",
   "summary": "Streaming SHA-256 library, CLI and installable CMake package, verified against NIST vectors and hashlib.",

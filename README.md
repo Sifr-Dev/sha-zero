@@ -16,24 +16,24 @@
 
 </div>
 
-> sha-zero (formerly `sha-zero`) is a compact SHA-256 library and CLI: a streaming
+> sha-zero is a compact SHA-256 library and CLI: a streaming
 > `sifr::Sha256` class, an installable CMake package, and a `sifr-crypt` binary
 > that hashes files or stdin.
 
 ## What it is
 
-sha-zero implements SHA-256 exactly as specified by FIPS 180-4: the padding,
+This repository implements SHA-256 exactly as specified by FIPS 180-4: the padding,
 message schedule, compression function and 32-byte digest, with no OpenSSL or
 other crypto library. The reusable part is `sifr::Sha256` in
 `include/sifr/sha256.h`; the `sifr-crypt` CLI feeds it from a file or stdin.
 
-The repository is still `Sifr-Dev/sha-zero`, a name from the original plan to
-cover SHA primitives and zero-knowledge work. **Only the SHA-256 half exists.**
-There is no zero-knowledge protocol, proof system, or commitment scheme in this
-tree, and the README does not claim one.
+The repository name comes from the original plan to cover SHA primitives and
+zero-knowledge work. **Only the SHA-256 half exists.** There is no
+zero-knowledge protocol, proof system, or commitment scheme in this tree, and
+the README does not claim one.
 
-The binary, library target and CMake package also keep their original
-`sifr-crypt` / `sifr::sha256` names so existing build scripts keep working.
+The binary, library target and CMake package are `sifr-crypt` and
+`sifr::sha256`, unchanged.
 
 ## Current capabilities
 

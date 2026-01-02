@@ -91,15 +91,15 @@ sifr-crypt --version
 #include <sifr/sha256.h>
 
 sifr::Sha256 hash;
-hash.update(chunk1, size1);      // يقبل مخازن غير محاذاة
+hash.update(chunk1, size1);
 hash.update(chunk2, size2);
 std::string hex = hash.hexdigest();
-// الدالتان finish() وhexdigest() ثابتتان (const) وقابلة للتكرار،
-// ويمكن متابعة update() بعدهما.
-
-// بصمة لمرة واحدة من مخزن واحد
 std::string one = sifr::Sha256::hexdigest(data, size);
 ```
+
+يقبل `update()` مخازن غير محاذاة. والدالتان `finish()` و`hexdigest()` ثابتتان
+(const) وقابلتان للتكرار، ويمكن متابعة `update()` بعدهما. أما
+`hexdigest(data, size)` فتحسب بصمة لمرة واحدة من مخزن واحد.
 
 `digest_size` يساوي `32`، و`Digest` هو `std::array<std::uint8_t, 32>`.
 

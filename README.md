@@ -79,7 +79,7 @@ std::string hex = hash.hexdigest();   // const and repeatable; you can keep upda
 
 ## Performance
 
-Scalar code with no CPU SHA extensions: about 343 MiB/s on a 512 MiB file,
+Scalar code with no CPU SHA extensions: about 328 MiB/s on a 512 MiB file,
 against about 1,707 MiB/s for GNU `sha256sum` with SHA-NI on this machine. The
 digests are identical. Method and hardware are in
 [docs/benchmarks.md](docs/benchmarks.md).

@@ -11,7 +11,7 @@ warm page cache. The times include reading the file and writing the digest.
 
 | Tool | Best time | Peak RSS | Effective throughput |
 |---|---|---|---|
-| `sifr-crypt` (this tree, scalar C++) | 1.56 s | 4.0 MB | ≈ 343 MiB/s |
+| `sifr-crypt` (this tree, scalar C++) | 1.56 s | 4.0 MB | ≈ 328 MiB/s |
 | `sha256sum` (GNU coreutils 9.12, SHA-NI) | 0.30 s | 8.5 MB | ≈ 1707 MiB/s |
 
 Both printed the same digest:

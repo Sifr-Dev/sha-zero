@@ -80,8 +80,9 @@ $ echo $?
 #include <sifr/sha256.h>
 
 sifr::Sha256 hash;
-hash.update(data, size);              // استدعِها كم مرة تشاء
-std::string hex = hash.hexdigest();   // ثابتة وقابلة للتكرار، ويمكنك المتابعة بعدها
+hash.update(data, size);             // استدعِها كم مرة تشاء
+std::string hex = hash.hexdigest();  // ثابتة وقابلة للتكرار،
+                                     // ويمكنك المتابعة بعدها
 ```
 
 ## الأداء

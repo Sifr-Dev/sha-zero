@@ -4,6 +4,14 @@
 
 # sha-zero
 
+```text
+ ████ █   █  ███        █████ █████ ████   ███
+█     █   █ █   █          █  █     █   █ █   █
+ ███  █████ █████  ███    █   ████  ████  █   █
+    █ █   █ █   █        █    █     █  █  █   █
+████  █   █ █   █       █████ █████ █   █  ███
+```
+
 **SHA-256 written from FIPS 180-4 in C++17, with no crypto dependencies.**
 
 <p>
@@ -43,7 +51,7 @@ CMake then finds it with `find_package(sifr-crypt CONFIG REQUIRED)` and links
 `sifr::sha256`. `tests/package-check.sh` builds a small consumer that way, so
 the package is checked on every run.
 
-## Quick start
+## Run it
 
 ```console
 $ printf 'abc' | ./build/sifr-crypt sha256
@@ -54,6 +62,9 @@ ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  -
 
 $ ./build/sifr-crypt sha256 LICENSE
 573e169e90bc2855c1f4974a744bd7cbc9eb72841541a30c6224a7cbdde28ca4
+
+$ ./build/sifr-crypt
+usage: sifr-crypt sha256 [file|-]
 ```
 
 It prints the lowercase hex digest and nothing else. `-` or no argument reads

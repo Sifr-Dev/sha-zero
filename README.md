@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="sha-zero — SHA-256 from the specification" width="100%">
+<img src="assets/banner.svg" alt="sha-zero: SHA-256 from the specification" width="100%">
 
 # sha-zero
 

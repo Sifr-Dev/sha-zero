@@ -24,32 +24,37 @@
 
 </div>
 
-SHA-256 in C++17, written from the FIPS 180-4 spec, with no crypto library. Use
-it as a small library or as a command that hashes files and stdin.
+sha-zero is a SHA-256 implementation in C++17, written from FIPS 180-4, with no
+OpenSSL and no platform crypto calls. It ships as a small library and as a
+command that hashes a file or standard input. Use it when you need SHA-256 in a
+C++ program without taking on a large dependency, or when you want to read the
+whole implementation in one sitting.
 
 <p align="center"><a href="README.ar.md">العربية</a> · <strong>English</strong></p>
 
-## Install
+## Build from source
 
-No package yet. Build from source with CMake and a C++17 compiler:
+The supported install is from source. A C++17 compiler and CMake 3.16 or newer
+are enough. Three commands:
 
 ```sh
 git clone https://github.com/Sifr-Dev/sha-zero.git
-cd sha-zero
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cd sha-zero && cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ```
 
-The command is `./build/sifr-crypt` and the library target is `sifr::sha256`. To
-install it for other projects:
+The command is `./build/sifr-crypt`. The library target is `sifr::sha256`. The
+0.1.0 Linux x86_64 archive is attached to the
+[release page](https://github.com/Sifr-Dev/sha-zero/releases).
+
+To install the command, the static library, the header and the CMake package:
 
 ```sh
-cmake --install build --prefix /usr/local
+cmake --install build --prefix /tmp/sifr-crypt-prefix
 ```
 
-CMake then finds it with `find_package(sifr-crypt CONFIG REQUIRED)` and links
-`sifr::sha256`. `tests/package-check.sh` builds a small consumer that way, so
-the package is checked on every run.
+Replace the prefix with the location you want. CMake then finds the package
+with `find_package(sifr-crypt CONFIG REQUIRED)` and links `sifr::sha256`.
 
 ## Run it
 
@@ -67,9 +72,10 @@ $ ./build/sifr-crypt
 usage: sifr-crypt sha256 [file|-]
 ```
 
-It prints the lowercase hex digest and nothing else. `-` or no argument reads
-stdin. Open, read and output errors print a message and return 1, so a full disk
-is reported instead of looking like success:
+It prints 64 lowercase hex characters and a newline, and nothing else. `-` or no
+argument reads standard input. A missing file, a read error, a close error or a
+failed write prints a message to standard error and returns 1, so a full disk is
+reported instead of looking like success:
 
 ```console
 $ ./build/sifr-crypt sha256 missing.txt
@@ -78,7 +84,7 @@ $ echo $?
 1
 ```
 
-As a library:
+## Use it as a library
 
 ```cpp
 #include <sifr/sha256.h>
@@ -89,30 +95,68 @@ std::string hex = hash.hexdigest();  // const and repeatable, and you
                                      // can keep updating afterwards
 ```
 
-## Performance
+`update()` takes any contiguous buffer. `finish()` returns the 32 raw bytes and
+`hexdigest()` returns the hexadecimal form. Both are `const`, both are
+repeatable, and neither consumes the state. The class is copyable, and a copy
+hashes independently. A one-shot static helper is available as
+`sifr::Sha256::hexdigest(data, size)`.
 
-Scalar code with no CPU SHA extensions: about 328 MiB/s on a 512 MiB file,
-against about 1,707 MiB/s for GNU `sha256sum` with SHA-NI on this machine. The
-digests are identical. Method and hardware are in
-[docs/benchmarks.md](docs/benchmarks.md).
+A consumer project needs nothing beyond the package name and the target:
+
+```cmake
+find_package(sifr-crypt CONFIG REQUIRED)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE sifr::sha256)
+```
+
+Configure it with `-DCMAKE_PREFIX_PATH=/tmp/sifr-crypt-prefix`. `tests/package-check.sh`
+performs exactly this install-and-consume cycle, and CI runs it on every push.
+
+## Performance and comparison with coreutils
+
+SHA-256 over a 512 MiB file, best of three runs, on an AMD Ryzen 7 7435HS with
+GCC 16.2.1:
+
+| | sha-zero | GNU `sha256sum` 9.12 |
+|---|---|---|
+| Time | 1.53 s | 0.28 s |
+| Effective throughput | about 335 MiB/s | about 1830 MiB/s |
+| Peak RSS | 3.7 MB | 4.4 MB |
+| Digest | identical | identical |
+
+The gap is hardware acceleration. GNU `sha256sum` uses the CPU's SHA-NI
+instructions; this implementation is portable scalar code with no SHA
+extensions, no ARMv8 crypto extensions and no SIMD. The digest is the same
+because both compute SHA-256. The 5.5 to 1 ratio is the cost of staying
+portable. Method and hardware are in [docs/benchmarks.md](docs/benchmarks.md).
+
+The commands also differ in shape. `sha256sum` accepts many files, prints
+`<digest>  <name>`, and can verify a list with `-c`. `sifr-crypt` hashes one
+input and prints the digest alone.
 
 ## Limits
 
-- SHA-256 only. No SHA-224, SHA-512, HMAC or key derivation. For passwords use
-  Argon2, not this.
-- No SHA-NI, ARMv8 crypto extensions or SIMD, so it is about five times slower
-  than an accelerated hash on this CPU.
-- Not audited for constant-time behaviour. It is a hash, not a MAC or a
-  signature scheme.
-- Inputs must be shorter than 2^64 bits, the FIPS 180-4 limit.
+- SHA-256 only. No SHA-224, SHA-512, SHA-3, HMAC or key derivation. For
+  passwords use Argon2, not this.
+- No hardware acceleration, so it is about five times slower than `sha256sum`
+  on a CPU with SHA-NI.
+- Not reviewed for constant-time behaviour. It is a hash, not a MAC or a
+  signature scheme, and it is not a FIPS validated module.
+- Inputs must be shorter than 2^64 bits, the FIPS 180-4 limit. The library
+  throws `std::length_error` before the counter can overflow.
+- One input per CLI invocation, no check mode, and no output compatible with
+  `sha256sum` verification.
 - Despite the repository name, there is no zero-knowledge code here.
+
+The full list is in [docs/limits.md](docs/limits.md).
 
 ## What it does not do
 
 - No SHA-224 or SHA-512 variants.
-- No HMAC-SHA-256 or HKDF on top of the compression core.
-- No hardware-accelerated path.
-- No streaming CLI mode and no multiple input files.
+- No HMAC-SHA-256, HKDF, PBKDF2 or other construction on top of the compression
+  function.
+- No SHA-NI, ARMv8 crypto extensions or SIMD path.
+- No streaming CLI mode, multiple input files or digest checking.
 - No commitment, proof or other zero-knowledge primitive.
 
 ## Testing
@@ -125,21 +169,40 @@ ctest --test-dir build --output-on-failure
 
 ```console
 $ ctest --test-dir build --output-on-failure
-2/3 Test #2: differential .....................   Passed    1.22 sec
-3/3 Test #3: cli ..............................   Passed    0.10 sec
+Test project /home/sifr/Workspaces/sifr/repos/sha-zero/build
+    Start 1: unit
+1/3 Test #1: unit .............................   Passed    0.04 sec
+    Start 2: differential
+2/3 Test #2: differential .....................   Passed    1.34 sec
+    Start 3: cli
+3/3 Test #3: cli ..............................   Passed    0.12 sec
 
 100% tests passed out of 3
+
+Total Test time (real) =   1.51 sec
 ```
 
-Three suites: FIPS vectors including one million `a` bytes and every padding
-boundary, 372 cases compared with Python `hashlib` through stdin and a real
-file, and the CLI failure paths. CI runs them with GCC release, GCC debug under
-ASan and UBSan, and Clang release. The record is in
-[docs/verification.md](docs/verification.md).
+Three suites. `unit` checks the NIST example vectors including one million `a`
+bytes, every split of each vector, byte-at-a-time hashing from 0 to 257 bytes,
+every split of a multi-block message, binary data, and the API contract.
+`differential` compares 372 cases with Python `hashlib` through both standard
+input and a real file. `cli` covers input selection, large I/O, and the failure
+paths. CI runs GCC release, GCC debug under AddressSanitizer and
+UndefinedBehaviorSanitizer, and Clang release, all with warnings as errors. The
+record and the exact coverage are in [docs/verification.md](docs/verification.md).
+
+## Documentation
+
+- [Architecture](docs/architecture.md): the compression function, the message
+  schedule, padding and the streaming API.
+- [Verification](docs/verification.md): the vectors, the differential tests and
+  the reference results.
+- [Benchmarks](docs/benchmarks.md): the measurement and the comparison.
+- [Limits](docs/limits.md): what the implementation deliberately leaves out.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, copyright 2026 Mohamed Salahy. See [LICENSE](LICENSE).
 
 ---
 

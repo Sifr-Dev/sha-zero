@@ -189,7 +189,9 @@ every split of a multi-block message, binary data, and the API contract.
 input and a real file. `cli` covers input selection, large I/O, and the failure
 paths. CI runs GCC release, GCC debug under AddressSanitizer and
 UndefinedBehaviorSanitizer, and Clang release, all with warnings as errors. The
-record and the exact coverage are in [docs/verification.md](docs/verification.md).
+differential and CLI suites use Python 3 and are registered when CMake finds an
+interpreter; the unit suite has no such dependency. The record and the exact
+coverage are in [docs/verification.md](docs/verification.md).
 
 ## Documentation
 

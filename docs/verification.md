@@ -3,7 +3,9 @@
 The implementation is checked against published SHA-256 vectors, against an
 independent implementation on random and structured input, and through the
 command line as a user would call it. `ctest` runs the first two groups as the
-`unit` and `differential` test entries and the third as `cli`.
+`unit` and `differential` test entries and the third as `cli`. The `unit` entry
+is always registered. `differential` and `cli` need a Python 3 interpreter and
+are registered when CMake finds one.
 
 ## Published vectors
 

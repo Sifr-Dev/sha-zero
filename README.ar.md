@@ -178,9 +178,10 @@ Total Test time (real) =   1.51 sec
 متجه، والتجزئة بايتًا بايت للأحجام من 0 إلى 257، وكل تقسيم لرسالة تمتد على عدة
 كتل، والبيانات الثنائية، وعقد الواجهة. و`differential` تقارن 372 حالة مع
 `hashlib` في Python عبر الإدخال القياسي وملف حقيقي. و`cli` تغطي اختيار المدخل
-والإدخال الكبير ومسارات الفشل. ويشغّل CI نسخة GCC release، ونسخة GCC debug تحت
-AddressSanitizer وUndefinedBehaviorSanitizer، ونسخة Clang release، كلها بتحذيرات
-كأخطاء. والتغطية الدقيقة والسجل في
+والإدخال الكبير ومسارات الفشل. ومجموعة `unit` مسجلة دائمًا، أما `differential`
+و`cli` فتحتاجان Python 3 ويُسجَّلان عند العثور على مفسّر. ويشغّل CI نسخة GCC
+release، ونسخة GCC debug تحت AddressSanitizer وUndefinedBehaviorSanitizer، ونسخة
+Clang release، كلها بتحذيرات كأخطاء. والتغطية الدقيقة والسجل في
 [docs/verification.md](docs/verification.md).
 
 ## التوثيق

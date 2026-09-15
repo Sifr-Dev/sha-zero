@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="sha-zero: SHA-256 من المواصفة" width="100%">
-
 # sha-zero
+
+<p align="center"><img src="assets/brand/product.svg" alt="sha-zero" width="64" height="64"></p>
 
 ```text
  ████ █   █  ███        █████ █████ ████   ███
@@ -192,15 +192,10 @@ Clang release، كلها بتحذيرات كأخطاء. والتغطية الد�
 - [القياس](docs/benchmarks.md): الطريقة والمقارنة.
 - [الحدود](docs/limits.md): ما يستبعده التطبيق عمدًا.
 
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/sha-zero/">sha-zero</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+
 ## الترخيص
 
 MIT، حقوق النشر 2026 محمد صلاحي. انظر [LICENSE](LICENSE).
-
----
-
-<p align="center">
-  <img src="assets/mark.svg" alt="علامة Sifr" width="40" height="40"><br>
-  <a href="README.md">English</a>
-</p>
 
 </div>

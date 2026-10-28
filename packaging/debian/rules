@@ -1,0 +1,67 @@
+#!/usr/bin/make -f
+# Hand-written rules for a plain CMake build. debhelper is deliberately not
+# used, so the package has no debhelper Build-Dependency and needs only
+# cmake, g++ and python3 on top of the standard dpkg build tools.
+
+PACKAGE   := sha-zero
+BUILD_DIR := build
+PKGDIR    := $(CURDIR)/debian/$(PACKAGE)
+VERSION   := $(shell dpkg-parsechangelog -S Version)
+ARCH      := $(shell dpkg-architecture -qDEB_HOST_ARCH)
+DEB       := $(PACKAGE)_$(VERSION)_$(ARCH).deb
+
+CXXFLAGS  := $(shell dpkg-buildflags --get CXXFLAGS)
+LDFLAGS   := $(shell dpkg-buildflags --get LDFLAGS)
+
+# Unknown targets are not errors: dpkg-buildpackage probes several of them.
+%:
+	@:
+
+clean:
+	rm -rf $(BUILD_DIR) $(PKGDIR)
+	rm -f debian/files debian/*.substvars
+
+configure:
+	cmake -S . -B $(BUILD_DIR) \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DBUILD_TESTING=ON \
+		-DSIFR_WARNINGS_AS_ERRORS=OFF \
+		-DCMAKE_CXX_FLAGS="$(CXXFLAGS)" \
+		-DCMAKE_EXE_LINKER_FLAGS="$(LDFLAGS)"
+
+build-arch: configure
+	cmake --build $(BUILD_DIR) --parallel
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	ctest --test-dir $(BUILD_DIR) --output-on-failure
+endif
+
+build-indep:
+build: build-arch build-indep
+
+binary-indep:
+
+binary-arch: build-arch
+	rm -rf $(PKGDIR)
+	DESTDIR=$(PKGDIR) cmake --install $(BUILD_DIR)
+	install -d $(PKGDIR)/DEBIAN
+	install -d $(PKGDIR)/usr/share/doc/$(PACKAGE)
+	gzip -9n < debian/changelog > $(PKGDIR)/usr/share/doc/$(PACKAGE)/changelog.Debian.gz
+	install -m 0644 debian/copyright $(PKGDIR)/usr/share/doc/$(PACKAGE)/copyright
+	install -m 0644 README.md $(PKGDIR)/usr/share/doc/$(PACKAGE)/README.md
+	# dpkg-shlibdeps needs a populated Debian package database. This
+	# repository is also built on Arch Linux, where dpkg has no database,
+	# so fall back there to the bounds that readelf --version-info reports
+	# for this same build: GLIBC_2.34 and GLIBCXX_3.4.32.
+	if dpkg-shlibdeps -O -e$(PKGDIR)/usr/bin/sifr-crypt > debian/$(PACKAGE).substvars; then \
+		:; \
+	else \
+		echo "dpkg-shlibdeps unavailable, using the recorded ELF bounds" >&2; \
+		echo "shlibs:Depends=libc6 (>= 2.34), libstdc++6 (>= 13.1)" > debian/$(PACKAGE).substvars; \
+	fi
+	dpkg-gencontrol -p$(PACKAGE) -P$(PKGDIR) -Tdebian/$(PACKAGE).substvars -n$(DEB)
+	dpkg-deb --build --root-owner-group $(PKGDIR) ../$(DEB)
+
+binary: binary-arch binary-indep
+
+.PHONY: clean configure build build-arch build-indep binary binary-arch binary-indep

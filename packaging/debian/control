@@ -1,0 +1,20 @@
+Source: sha-zero
+Section: utils
+Priority: optional
+Maintainer: Mohamed Salahy <mohamedabdullahsalahy@proton.me>
+Build-Depends: cmake (>= 3.16), g++, python3
+Standards-Version: 4.7.0
+Homepage: https://github.com/Sifr-Dev/sha-zero
+Rules-Requires-Root: no
+
+Package: sha-zero
+Architecture: any
+Depends: ${shlibs:Depends}
+Description: SHA-256 from FIPS 180-4 in C++17 with no crypto dependencies
+ sha-zero implements SHA-256 from the FIPS 180-4 specification in portable
+ C++17. It links no cryptography library and makes no platform crypto calls.
+ .
+ The package provides the sifr-crypt command, which hashes one file or
+ standard input and prints the 64-character lowercase hexadecimal digest,
+ together with the sifr::sha256 static library, its header and the CMake
+ package configuration that the upstream install target produces.

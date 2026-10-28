@@ -1,0 +1,5 @@
+sha-zero (0.1.0-1) unstable; urgency=medium
+
+  * Initial Debian packaging for upstream 0.1.0.
+
+ -- Mohamed Salahy <mohamedabdullahsalahy@proton.me>  Thu, 03 Dec 2026 01:00:00 +0200

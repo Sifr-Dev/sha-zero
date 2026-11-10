@@ -7,6 +7,10 @@
 #include <iostream>
 #include <string>
 
+#ifndef SIFR_VERSION
+#define SIFR_VERSION "0.0.0"
+#endif
+
 namespace {
 
 int usage()
@@ -54,7 +58,7 @@ int hash_stream(std::FILE* stream, const char* name)
 int main(int argc, char* argv[])
 {
     if (argc == 2 && std::string(argv[1]) == "--version") {
-        std::cout << "sifr-crypt 0.1.0\n";
+        std::cout << "sifr-crypt " SIFR_VERSION "\n";
         return 0;
     }
     if (argc < 2 || argc > 3 || std::string(argv[1]) != "sha256") {

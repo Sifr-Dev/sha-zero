@@ -40,17 +40,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build release package
+      - name: Read the project version
+        id: version
         run: |
+          set -eu
+          version="$(sed -n 's/^project(sifr-crypt VERSION \([0-9][0-9.]*\).*/\1/p' CMakeLists.txt)"
+          test -n "$version"
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+      - name: Build release package
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          set -eu
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSIFR_WARNINGS_AS_ERRORS=ON
           cmake --build build --parallel 2
           ctest --test-dir build --output-on-failure
-          test "$(./build/sifr-crypt --version)" = "sifr-crypt 0.1.0"
+          test "$(./build/sifr-crypt --version)" = "sifr-crypt ${VERSION}"
           cmake --install build --prefix "$PWD/stage"
-          tar -czf sifr-crypt-0.1.0-linux-x86_64.tar.gz -C stage .
+          tar -czf "sifr-crypt-${VERSION}-linux-x86_64.tar.gz" -C stage .
       - name: Verify downstream CMake package
         run: sh tests/package-check.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: sifr-crypt-0.1.0
-          path: sifr-crypt-0.1.0-linux-x86_64.tar.gz
+          name: sifr-crypt-${{ steps.version.outputs.value }}
+          path: sifr-crypt-${{ steps.version.outputs.value }}-linux-x86_64.tar.gz

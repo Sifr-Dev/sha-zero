@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(sifr-crypt VERSION 0.1.0 LANGUAGES CXX
+project(sifr-crypt VERSION 0.2.0 LANGUAGES CXX
     DESCRIPTION "SHA-256 from FIPS 180-4 in C++17, hashing files or stdin, with no linked crypto libraries"
     HOMEPAGE_URL "https://github.com/Sifr-Dev/sha-zero")
 
@@ -28,6 +28,9 @@ target_compile_features(sifr_sha256 PUBLIC cxx_std_17)
 
 add_executable(sifr-crypt main.cpp)
 target_link_libraries(sifr-crypt PRIVATE sifr::sha256)
+# One source of truth for the version: the binary prints PROJECT_VERSION, so a
+# release cannot ship a --version string that disagrees with its tag.
+target_compile_definitions(sifr-crypt PRIVATE SIFR_VERSION="${PROJECT_VERSION}")
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     foreach(target sifr_sha256 sifr-crypt)

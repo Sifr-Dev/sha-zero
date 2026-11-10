@@ -44,8 +44,9 @@ cmake --build build --parallel
 ```
 
 The command is `./build/sifr-crypt`. The library target is `sifr::sha256`. The
-0.1.0 Linux x86_64 archive is attached to the
-[release page](https://github.com/Sifr-Dev/sha-zero/releases).
+0.2.0 Linux x86_64 archive and its `SHA256SUMS` are attached to the
+[release page](https://github.com/Sifr-Dev/sha-zero/releases). Changes between
+releases are in the [changelog](CHANGELOG.md).
 
 To install the command, the static library, the header and the CMake package:
 

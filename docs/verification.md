@@ -77,7 +77,7 @@ this one.
 - a missing file, a directory, and a write-only standard input
 - `/dev/full` as standard output, which must report a write failure and return
   nonzero
-- `--version`, which must print exactly `sifr-crypt 0.1.0`
+- `--version`, which must print exactly `sifr-crypt 0.2.0`
 
 The directory and `/dev/full` cases are Linux specific and are skipped on other
 platforms.
@@ -181,7 +181,7 @@ The installed command reports its version and hashes the same input:
 
 ```console
 $ /tmp/sifr-crypt-prefix/bin/sifr-crypt --version
-sifr-crypt 0.1.0
+sifr-crypt 0.2.0
 ```
 
 `tests/package-check.sh` repeats this cycle in a temporary prefix and fails if

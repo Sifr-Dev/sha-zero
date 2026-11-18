@@ -30,5 +30,5 @@ src_configure() {
 
 src_install() {
 	cmake_src_install
-	dodoc README.md
+	dodoc README.md README.ar.md CHANGELOG.md docs/*.md
 }

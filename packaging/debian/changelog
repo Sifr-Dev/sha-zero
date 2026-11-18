@@ -1,3 +1,15 @@
+sha-zero (0.2.0-1) unstable; urgency=medium
+
+  * New upstream release 0.2.0.
+  * Upstream now installs a usable CMake package: sifr-cryptConfig.cmake,
+    sifr-cryptConfigVersion.cmake and the sifr::sha256 target export.
+  * Upstream adds README.ar.md and the documentation set under docs/; the
+    package ships both readmes and all four documents.
+  * The sifr-crypt binary reports the version from the upstream project file,
+    so --version matches this package version.
+
+ -- Mohamed Salahy <mohamedabdullahsalahy@proton.me>  Thu, 03 Dec 2026 02:10:00 +0200
+
 sha-zero (0.1.0-1) unstable; urgency=medium
 
   * Initial Debian packaging for upstream 0.1.0.

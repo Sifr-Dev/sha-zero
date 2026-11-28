@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Abyss — SHA-256 from the specification" width="100%">
+<img src="assets/banner.svg" alt="sha-zero — SHA-256 from the specification" width="100%">
 
-# Abyss
+# sha-zero
 
 **SHA-256 written from FIPS 180-4 in C++17, with no crypto dependencies.**
 
@@ -16,13 +16,13 @@
 
 </div>
 
-> Abyss (formerly `sha-zero`) is a compact SHA-256 library and CLI: a streaming
+> sha-zero (formerly `sha-zero`) is a compact SHA-256 library and CLI: a streaming
 > `sifr::Sha256` class, an installable CMake package, and a `sifr-crypt` binary
 > that hashes files or stdin.
 
 ## What it is
 
-Abyss implements SHA-256 exactly as specified by FIPS 180-4: the padding,
+sha-zero implements SHA-256 exactly as specified by FIPS 180-4: the padding,
 message schedule, compression function and 32-byte digest, with no OpenSSL or
 other crypto library. The reusable part is `sifr::Sha256` in
 `include/sifr/sha256.h`; the `sifr-crypt` CLI feeds it from a file or stdin.

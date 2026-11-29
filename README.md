@@ -20,6 +20,8 @@
 > `sifr::Sha256` class, an installable CMake package, and a `sifr-crypt` binary
 > that hashes files or stdin.
 
+<p align="center"><a href="README.ar.md">العربية</a> · <strong>English</strong></p>
+
 ## What it is
 
 This repository implements SHA-256 exactly as specified by FIPS 180-4: the padding,
@@ -163,3 +165,10 @@ correctness difference — both produce the same digest.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <img src="assets/negative-mark.svg" alt="Negative mark" width="40" height="40"><br>
+  Part of the <strong>Negative</strong> portfolio · <a href="README.ar.md">العربية</a>
+</p>

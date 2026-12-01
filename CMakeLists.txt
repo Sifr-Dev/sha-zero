@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
-project(sifr-crypt VERSION 0.1.0 LANGUAGES CXX)
+project(sifr-crypt VERSION 0.1.0 LANGUAGES CXX
+    DESCRIPTION "SHA-256 from FIPS 180-4 in C++17, hashing files or stdin, with no linked crypto libraries"
+    HOMEPAGE_URL "https://github.com/Sifr-Dev/sha-zero")
 
 include(CTest)
 include(CMakePackageConfigHelpers)

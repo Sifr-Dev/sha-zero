@@ -1,0 +1,137 @@
+name: release
+
+# Linux x86_64 only. An aarch64 job is deliberately deferred: ubuntu-latest does
+# not ship an aarch64 cross toolchain, and a fully static glibc build would need
+# g++-aarch64-linux-gnu plus libstdc++-aarch64-linux-gnu-dev, which the runner
+# image does not guarantee. Add it once that toolchain is pinned and verified.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DSIFR_WARNINGS_AS_ERRORS=ON -DSIFR_ENABLE_SANITIZERS=OFF
+
+      - name: Build
+        run: cmake --build build --parallel 2
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  release:
+    name: release
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve version from tag
+        run: |
+          set -eu
+          version="${GITHUB_REF_NAME#v}"
+          case "$version" in
+            ''|*[!0-9.]*)
+              echo "::error::tag ${GITHUB_REF_NAME} does not carry a numeric version after the v prefix"
+              exit 1
+              ;;
+          esac
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "PACKAGE=sha-zero-${version}-linux-x86_64-static" >> "$GITHUB_ENV"
+
+      - name: Configure static Release build
+        run: cmake -S . -B build-static -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ -DSIFR_WARNINGS_AS_ERRORS=ON -DSIFR_ENABLE_SANITIZERS=OFF -DCMAKE_EXE_LINKER_FLAGS=-static
+
+      - name: Build static binary
+        run: cmake --build build-static --parallel 2
+
+      - name: Test the static build
+        run: ctest --test-dir build-static --output-on-failure
+
+      - name: Verify the binary is fully static and matches the build
+        run: |
+          set -eu
+          binary=build-static/sifr-crypt
+          strip --strip-all "$binary"
+          file "$binary"
+
+          if file "$binary" | grep -q 'dynamically linked'; then
+            echo "::error::$binary is dynamically linked"
+            exit 1
+          fi
+          file "$binary" | grep -q 'statically linked'
+          file "$binary" | grep -q 'x86-64'
+          file "$binary" | grep -q 'stripped'
+
+          if readelf -d "$binary" | grep -q 'NEEDED'; then
+            echo "::error::$binary carries dynamic library dependencies"
+            exit 1
+          fi
+          if ldd "$binary" 2>&1 | grep -q '=>'; then
+            echo "::error::$binary resolves shared libraries through ldd"
+            exit 1
+          fi
+
+          reported="$("$binary" --version)"
+          if [ "$reported" != "sifr-crypt ${VERSION}" ]; then
+            echo "::error::the binary reports '$reported' but tag ${GITHUB_REF_NAME} implies version ${VERSION}; bump project VERSION in CMakeLists.txt"
+            exit 1
+          fi
+          printf 'abc' | "$binary" sha256 - | tee /tmp/abc.digest
+          test "$(cat /tmp/abc.digest)" = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+          printf '' | "$binary" sha256 - | tee /tmp/empty.digest
+          test "$(cat /tmp/empty.digest)" = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+          echo "binary sha256: $(sha256sum "$binary" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Package
+        run: |
+          set -eu
+          mkdir -p "dist/${PACKAGE}"
+          cp build-static/sifr-crypt "dist/${PACKAGE}/"
+          cp README.md README.ar.md LICENSE "dist/${PACKAGE}/"
+          chmod 0755 "dist/${PACKAGE}/sifr-crypt"
+          chmod 0644 "dist/${PACKAGE}/README.md" "dist/${PACKAGE}/README.ar.md" "dist/${PACKAGE}/LICENSE"
+
+          export SOURCE_DATE_EPOCH
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          tar --sort=name --owner=0 --group=0 --numeric-owner \
+              --mtime="@${SOURCE_DATE_EPOCH}" \
+              -cf - -C dist "${PACKAGE}" | gzip -9n > "dist/${PACKAGE}.tar.gz"
+
+          ( cd dist && sha256sum "${PACKAGE}.tar.gz" > SHA256SUMS )
+          ( cd dist && sha256sum -c SHA256SUMS )
+
+          mkdir -p dist/check
+          tar -xzf "dist/${PACKAGE}.tar.gz" -C dist/check
+          test "$(printf 'abc' | "dist/check/${PACKAGE}/sifr-crypt" sha256 -)" = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+
+          tar -tzf "dist/${PACKAGE}.tar.gz"
+          cat dist/SHA256SUMS
+
+      - name: Attach assets to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          assets=("dist/${PACKAGE}.tar.gz" "dist/SHA256SUMS")
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
+              --verify-tag \
+              --generate-notes \
+              --title "sha-zero ${GITHUB_REF_NAME}"
+          fi

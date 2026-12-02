@@ -161,7 +161,7 @@ ctest --test-dir build --output-on-failure
 
 ```console
 $ ctest --test-dir build --output-on-failure
-Test project /home/sifr/Workspaces/sifr/repos/sha-zero/build
+Test project <checkout>/build
     Start 1: unit
 1/3 Test #1: unit .............................   Passed    0.04 sec
     Start 2: differential

@@ -4,6 +4,14 @@
 
 # sha-zero
 
+```text
+ ████ █   █  ███        █████ █████ ████   ███
+█     █   █ █   █          █  █     █   █ █   █
+ ███  █████ █████  ███    █   ████  ████  █   █
+    █ █   █ █   █        █    █     █  █  █   █
+████  █   █ █   █       █████ █████ █   █  ███
+```
+
 **تطبيق SHA-256 من FIPS 180-4 بلغة C++17، بلا أي اعتمادية تشفيرية.**
 
 </div>
@@ -39,7 +47,7 @@ cmake --install build --prefix /usr/local
 `sifr::sha256`. وسكربت `tests/package-check.sh` يبني مستهلكًا صغيرًا بهذه الطريقة،
 فالحزمة تُفحص في كل تشغيل.
 
-## البدء السريع
+## شغّله
 
 ```console
 $ printf 'abc' | ./build/sifr-crypt sha256
@@ -50,6 +58,9 @@ ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  -
 
 $ ./build/sifr-crypt sha256 LICENSE
 573e169e90bc2855c1f4974a744bd7cbc9eb72841541a30c6224a7cbdde28ca4
+
+$ ./build/sifr-crypt
+usage: sifr-crypt sha256 [file|-]
 ```
 
 تطبع البصمة بالنظام السداسي عشري وبحروف صغيرة فقط. والرمز `-` أو غياب الوسيط يعني

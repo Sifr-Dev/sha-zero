@@ -84,8 +84,9 @@ As a library:
 #include <sifr/sha256.h>
 
 sifr::Sha256 hash;
-hash.update(data, size);              // call as many times as you like
-std::string hex = hash.hexdigest();   // const and repeatable; you can keep updating afterwards
+hash.update(data, size);             // call as many times as you like
+std::string hex = hash.hexdigest();  // const and repeatable, and you
+                                     // can keep updating afterwards
 ```
 
 ## Performance

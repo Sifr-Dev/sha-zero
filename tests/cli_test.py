@@ -56,7 +56,7 @@ def main() -> None:
         expect_failure(run(cli, "sha256", root), "cannot read")
         expect_failure(run(cli, "--version", "extra"), "usage:")
         version = run(cli, "--version")
-        assert version.returncode == 0 and version.stdout == b"sifr-crypt 0.1.0\n"
+        assert version.returncode == 0 and version.stdout == b"sifr-crypt 0.2.0\n"
 
         # A directory stream produces a read error on Linux, not an empty hash.
         if sys.platform.startswith("linux"):

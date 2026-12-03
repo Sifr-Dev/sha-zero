@@ -38,9 +38,10 @@ cd sha-zero && cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ```
 
-الأمر هو `./build/sifr-crypt`، وهدف المكتبة `sifr::sha256`. وأرشيف 0.1.0
-لمعمارية Linux x86_64 مرفق بصفحة
-[الإصدارات](https://github.com/Sifr-Dev/sha-zero/releases).
+الأمر هو `./build/sifr-crypt`، وهدف المكتبة `sifr::sha256`. وأرشيف 0.2.0
+لمعمارية Linux x86_64 وملف `SHA256SUMS` مرفقان بصفحة
+[الإصدارات](https://github.com/Sifr-Dev/sha-zero/releases). والتغييرات بين
+الإصدارات في [سجل التغييرات](CHANGELOG.md).
 
 ولتثبيت الأمر والمكتبة الساكنة والترويسة وحزمة CMake:
 

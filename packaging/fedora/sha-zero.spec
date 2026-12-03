@@ -1,4 +1,4 @@
-# Fedora spec for sha-zero 0.1.0.
+# Fedora spec for sha-zero 0.2.0.
 #
 # The build is written with explicit CMake commands instead of %cmake so the
 # same recipe also builds on a non-Fedora host for verification. Upstream
@@ -7,15 +7,15 @@
 # that absolute path and consumers use it through the imported target.
 
 Name:           sha-zero
-Version:        0.1.0
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        SHA-256 from FIPS 180-4 in C++17 with no crypto dependencies
 
 License:        MIT
 URL:            https://github.com/Sifr-Dev/sha-zero
 
-# GitHub tag tarball. sha256 of v0.1.0:
-# b5a12fb6d563302267b61eb3cb88447a1ed43513ca1260acff000342bfd6ff84
+# GitHub tag tarball. sha256 of v0.2.0:
+# 323b0369ca3d15833a0f83d3dbc8fbb38fc6c6d416a773d890b3976d23143c70
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz
 
 BuildRequires:  cmake >= 3.16
@@ -50,13 +50,16 @@ cmake --build build --parallel
 
 %check
 ctest --test-dir build --output-on-failure
+# The binary prints the project version, so a spec that lags upstream fails here.
+test "$(./build/sifr-crypt --version)" = "sifr-crypt %{version}"
 
 %install
 DESTDIR=%{buildroot} cmake --install build
 
 %files
-%license LICENSE
-%doc README.md
+# Upstream's install target places the licence under share/licenses/sifr-crypt.
+%license %{_datadir}/licenses/sifr-crypt/LICENSE
+%doc README.md README.ar.md CHANGELOG.md docs
 %{_bindir}/sifr-crypt
 
 %files devel
@@ -65,5 +68,9 @@ DESTDIR=%{buildroot} cmake --install build
 %{_prefix}/lib/cmake/sifr-crypt/
 
 %changelog
+* Thu Dec 03 2026 Mohamed Salahy <mohamedabdullahsalahy@proton.me> - 0.2.0-1
+- Update to upstream 0.2.0, which installs the CMake package config, the Arabic
+  README and the documentation set.
+
 * Thu Dec 03 2026 Mohamed Salahy <mohamedabdullahsalahy@proton.me> - 0.1.0-1
 - Initial Fedora packaging for upstream 0.1.0.

@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [العربية](ar/architecture.md)
+
 sha-zero is one translation unit of SHA-256, `src/sha256.cpp`, behind one public
 header, `include/sifr/sha256.h`. The command in `main.cpp` is a thin layer that
 feeds bytes to the same class the library exposes. There is no compression

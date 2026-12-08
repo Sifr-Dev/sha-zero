@@ -1,5 +1,7 @@
 # Limits
 
+**English** | [العربية](ar/limits.md)
+
 sha-zero implements SHA-256 and nothing above it. The boundary is deliberate:
 the code is small because it solves one problem, and the gaps below are the price
 of that size.

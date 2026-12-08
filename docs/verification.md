@@ -1,5 +1,7 @@
 # Verification
 
+**English** | [العربية](ar/verification.md)
+
 The implementation is checked against published SHA-256 vectors, against an
 independent implementation on random and structured input, and through the
 command line as a user would call it. `ctest` runs the first two groups as the

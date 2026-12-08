@@ -1,5 +1,7 @@
 # Benchmarks
 
+**English** | [العربية](ar/benchmarks.md)
+
 SHA-256 over a 512 MiB file of zero bytes, best of three runs, warm page cache.
 Each run includes opening and reading the file and writing the digest.
 

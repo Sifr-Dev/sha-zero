@@ -135,31 +135,6 @@ The commands also differ in shape. `sha256sum` accepts many files, prints
 `<digest>  <name>`, and can verify a list with `-c`. `sifr-crypt` hashes one
 input and prints the digest alone.
 
-## Limits
-
-- SHA-256 only. No SHA-224, SHA-512, SHA-3, HMAC or key derivation. For
-  passwords use Argon2, not this.
-- No hardware acceleration, so it is about five times slower than `sha256sum`
-  on a CPU with SHA-NI.
-- Not reviewed for constant-time behaviour. It is a hash, not a MAC or a
-  signature scheme, and it is not a FIPS validated module.
-- Inputs must be shorter than 2^64 bits, the FIPS 180-4 limit. The library
-  throws `std::length_error` before the counter can overflow.
-- One input per CLI invocation, no check mode, and no output compatible with
-  `sha256sum` verification.
-- Despite the repository name, there is no zero-knowledge code here.
-
-The full list is in [docs/limits.md](docs/limits.md).
-
-## What it does not do
-
-- No SHA-224 or SHA-512 variants.
-- No HMAC-SHA-256, HKDF, PBKDF2 or other construction on top of the compression
-  function.
-- No SHA-NI, ARMv8 crypto extensions or SIMD path.
-- No streaming CLI mode, multiple input files or digest checking.
-- No commitment, proof or other zero-knowledge primitive.
-
 ## Testing
 
 ```sh
@@ -201,7 +176,6 @@ coverage are in [docs/verification.md](docs/verification.md).
 - [Verification](docs/verification.md): the vectors, the differential tests and
   the reference results.
 - [Benchmarks](docs/benchmarks.md): the measurement and the comparison.
-- [Limits](docs/limits.md): what the implementation deliberately leaves out.
 - [Arabic editions](docs/ar/): the same deep documents in Arabic.
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/sha-zero/">sha-zero</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>

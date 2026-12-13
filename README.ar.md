@@ -129,29 +129,6 @@ SIMD. البصمة واحدة لأن الاثنين يحسبان SHA-256، ون�
 `<digest>  <name>`، ويتحقق من قائمة بـ `-c`. أما `sifr-crypt` فيحسب مدخلاً
 واحدًا ويطبع البصمة وحدها.
 
-## الحدود
-
-- SHA-256 فقط. لا SHA-224 ولا SHA-512 ولا SHA-3 ولا HMAC ولا اشتقاق مفاتيح.
-  لكلمات المرور استخدم Argon2 وليس هذه الأداة.
-- لا تسريع عتادي، فهي أبطأ نحو خمس مرات من `sha256sum` على معالج يدعم SHA-NI.
-- لم تُراجَع من ناحية زمن التنفيذ الثابت. هي دالة تجزئة وليست MAC ولا مخطط توقيع،
-  وليست وحدة معتمدة وفق FIPS.
-- يجب أن يكون المدخل أقصر من 2^64 بت، وهو حد FIPS 180-4. وترفض المكتبة ما يتجاوزه
-  بـ `std::length_error` قبل أن يفيض العداد.
-- مدخل واحد في كل استدعاء لسطر الأوامر، ولا وضع تحقق، ولا خرج متوافق مع تحقق
-  `sha256sum`.
-- رغم اسم المستودع، لا توجد أي شيفرة للمعرفة الصفرية هنا.
-
-القائمة الكاملة في [docs/limits.md](docs/limits.md).
-
-## ما لا يفعله
-
-- لا SHA-224 ولا SHA-512.
-- لا HMAC-SHA-256 ولا HKDF ولا PBKDF2 ولا أي بناء فوق دالة الضغط.
-- لا مسار مسرَّع بـ SHA-NI ولا ARMv8 ولا SIMD.
-- لا وضع تدفقي في سطر الأوامر ولا عدة ملفات إدخال ولا تحقق من بصمات.
-- لا التزام ولا إثبات ولا أي بدائية للمعرفة الصفرية.
-
 ## الاختبار
 
 ```sh
@@ -191,7 +168,6 @@ Clang release، كلها بتحذيرات كأخطاء. والتغطية الد�
   التدفق.
 - [التحقق](docs/verification.md): المتجهات واختبارات المقارنة والنتائج المرجعية.
 - [القياس](docs/benchmarks.md): الطريقة والمقارنة.
-- [الحدود](docs/limits.md): ما يستبعده التطبيق عمدًا.
 - [النسخ العربية](docs/ar/): الوثائق العميقة نفسها بالعربية.
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/sha-zero/">sha-zero</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>

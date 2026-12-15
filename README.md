@@ -2,7 +2,7 @@
 
 # sha-zero
 
-<p align="center"><img src="assets/brand/product.svg" alt="sha-zero" width="64" height="64"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sifr-Dev/sha-zero/main/.github/banner.svg" alt="sha-zero" width="72" height="72"></p>
 
 ```text
  ████ █   █  ███        █████ █████ ████   ███

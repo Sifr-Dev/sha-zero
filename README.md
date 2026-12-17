@@ -182,4 +182,4 @@ coverage are in [docs/verification.md](docs/verification.md).
 
 ## License
 
-MIT, copyright 2026 Mohamed Salahy. See [LICENSE](LICENSE).
+MIT, copyright 2026 Mohamed Salahi. See [LICENSE](LICENSE).
